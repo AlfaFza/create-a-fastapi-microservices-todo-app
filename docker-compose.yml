@@ -1,0 +1,34 @@
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    environment:
+      TODO_SERVICE_URL: http://todo-service:8000
+      USER_SERVICE_URL: http://user-service:8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - todo-service
+      - user-service
+
+  todo-service:
+    build: ./services/todo-service
+    environment:
+      DATABASE_URL: sqlite:///./data/todos.db
+    ports:
+      - "8001:8000"
+    volumes:
+      - todo-data:/app/data
+
+  user-service:
+    build: ./services/user-service
+    environment:
+      DATABASE_URL: sqlite:///./data/users.db
+    ports:
+      - "8002:8000"
+    volumes:
+      - user-data:/app/data
+
+volumes:
+  todo-data:
+  user-data:
+

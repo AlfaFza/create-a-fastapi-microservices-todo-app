@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Desk</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FastAPI Microservices</p>
+          <h1>Todo Desk</h1>
+        </div>
+        <div class="health" id="health">
+          <span class="dot"></span>
+          <span>Checking services</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Users</h2>
+              <button class="icon-button" id="refresh-users" title="Refresh users" aria-label="Refresh users">
+                ↻
+              </button>
+            </div>
+
+            <form class="stack" id="user-form">
+              <label>
+                Name
+                <input id="user-name" name="name" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                Email
+                <input id="user-email" name="email" type="email" autocomplete="email" required />
+              </label>
+              <button type="submit">Create user</button>
+            </form>
+
+            <div class="user-list" id="users"></div>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section class="panel composer">
+            <div class="panel-heading">
+              <div>
+                <h2>New todo</h2>
+                <p>Create work items and assign them to a user.</p>
+              </div>
+            </div>
+
+            <form class="todo-form" id="todo-form">
+              <label class="title-field">
+                Title
+                <input id="todo-title" name="title" type="text" maxlength="120" required />
+              </label>
+              <label>
+                Owner
+                <select id="todo-user" name="user_id">
+                  <option value="">Unassigned</option>
+                </select>
+              </label>
+              <label class="description-field">
+                Description
+                <textarea id="todo-description" name="description" maxlength="500" rows="3"></textarea>
+              </label>
+              <button type="submit">Add todo</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading task-heading">
+              <div>
+                <h2>Todos</h2>
+                <p id="task-count">No todos yet</p>
+              </div>
+              <div class="filters" role="group" aria-label="Todo filters">
+                <button class="filter active" data-filter="all" type="button">All</button>
+                <button class="filter" data-filter="open" type="button">Open</button>
+                <button class="filter" data-filter="done" type="button">Done</button>
+              </div>
+            </div>
+            <div class="todo-list" id="todos"></div>
+          </section>
+        </section>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
